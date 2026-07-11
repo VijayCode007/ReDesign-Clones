@@ -1,9 +1,103 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
+
+:root {
+  --bg: #2f2f2f;
+  --textColorMain: white;
+  --mainFont: Roboto, "sans-serif";
+}
+
 body {
-    height: 100%;
-    width: 100%;
+  height: 100%;
+  width: 100%;
+}
+
+/* main parent container */
+div.container {
+  background-color: var(--bg);
+  display: flex;
+  min-height: 100vh;
+  color: var(--textColorMain);
+  font-family: var(--mainFont);
+}
+
+div.right{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* nav section */
+
+nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  border: 2px solid;
+  height: fit-content;
+  padding: 0 20px;
+}
+
+/* common class */
+div.cont {
+  border: 1px solid red;
+  height: fit-content;
+  padding: 10px;
+}
+
+div.logo-sec {
+  display: flex;
+  align-items: center;
+  /* border: 1px solid; */
+  height: fit-content;
+  width: fit-content;
+}
+
+svg.YtLogo {
+  fill: red;
+  aspect-ratio: 1/1;
+  width: 30px;
+}
+
+/* side bar section */
+
+div.ham {
+  height: max-content;
+  border: 1px solid;
+  padding: 10px;
+}
+.menu-icon {
+  aspect-ratio: 1/1;
+  width: 30px;
+}
+
+div.options {
+  border: 1px solid salmon;
+  color: var(--textColorMain);
+  padding: 10px;
+}
+a{
+    text-decoration: none;
+    color: inherit;
+}
+li{
+  list-style: none;
+  border: 1px solid;
+  padding: 10px;
+  color: inherit;
+  text-align: left;
+}
+div.side-bar {
+  border: 2px solid yellow;
+  width: max-content;
+}
+
+/* main content section */
+div.main-content {
+  border: 2px solid blue;
+  height: 100%;
 }

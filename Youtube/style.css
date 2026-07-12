@@ -5,8 +5,11 @@
 }
 
 :root {
+  --iconSize:18px;
+  --navEleHt:30px;
   --bg: #2f2f2f;
-  --textColorMain: white;
+  --secBg: #434343;
+  --textColorMain: #ffffff;
   --mainFont: Roboto, "sans-serif";
 }
 
@@ -39,14 +42,17 @@ nav {
   justify-content: space-between;
   border: 2px solid;
   height: fit-content;
-  padding: 0 20px;
 }
 
-/* common class */
+/* common container class */
 div.cont {
-  border: 1px solid red;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  /* border: 1px solid red; */
   height: fit-content;
   padding: 10px;
+  gap: 10px;  /* common gap for more than one ele*/
 }
 
 div.logo-sec {
@@ -55,12 +61,105 @@ div.logo-sec {
   /* border: 1px solid; */
   height: fit-content;
   width: fit-content;
+  cursor: pointer;
 }
 
 svg.YtLogo {
   fill: red;
   aspect-ratio: 1/1;
   width: 30px;
+}
+
+
+/* nav mid */
+
+.search-bar{
+  /* border: 1px solid yellow; */
+  position: relative;
+}
+
+.search-inp{
+  width: 300px;
+  height: var(--navEleHt);
+  border-radius: 15px;
+  padding: 10px;
+  padding-right: 50px;
+  background-color: var(--bg);
+  border: 1px solid white;
+  color: white;
+  font-size: 16px;
+}
+
+.search-inp:focus , .btn-search{
+  border: none;
+  outline: 2px solid white;
+}
+
+.search-ico{
+  aspect-ratio: 1/1;
+  width: var(--iconSize);
+  fill: var(--textColorMain);
+}
+
+.btn-search{
+  position: absolute;
+  right: 0;
+  height: var(--navEleHt);
+  width: 45px;
+  align-items: center;
+  border-radius: 0 15px 15px 0;
+  background-color: var(--secBg);
+  outline: none;
+  border: 1px solid white;
+  cursor: pointer;
+}
+
+.voice-ico{
+  aspect-ratio: 1/1;
+  width: var(--iconSize);
+  fill: var(--textColorMain);
+}
+
+button.voice-search{
+  aspect-ratio: 1/1;
+  height: 30px;
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--secBg);
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+
+button.create{
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--secBg);
+  height: var(--navEleHt);
+  padding: 10px;
+  border-radius: 15px;
+  color: var(--textColorMain);
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button.profile , button.notif{
+  aspect-ratio: 1/1;
+  height: var(--navEleHt);
+  background-color: var(--secBg);
+  color: var(--textColorMain);
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
 }
 
 /* side bar section */

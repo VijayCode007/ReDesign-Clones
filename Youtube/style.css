@@ -8,9 +8,11 @@
   --iconSize: 18px;
   --navEleHt: 30px;
   --navBarHeight: 10vh;
+  --initialSideBarWidth: 6vw;
   --sideBarWidth: 15vw;
   --bg: #2f2f2f;
   --secBg: #434343;
+  --navHover:#575757;
   --textColorMain: #ffffff;
   --mainFont: Roboto, "sans-serif";
 }
@@ -55,7 +57,6 @@ div.cont {
   gap: 10px; /* common gap for more than one ele*/
 }
 
-
 /* ham menu section */
 input.isOpenMenu {
   display: none;
@@ -63,10 +64,21 @@ input.isOpenMenu {
 
 .menu-icon {
   aspect-ratio: 1/1;
-  width: 25px;
+  width: 24px;
   cursor: pointer;
 }
 
+label{
+  padding: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+label:hover{
+  border-radius: 50%;
+  background-color: var(--secBg);
+}
 
 /* yt name and logo section */
 
@@ -177,48 +189,109 @@ button.notif {
   cursor: pointer;
 }
 
+button:hover{
+  background-color: var(--navHover);
+}
+
 /* side bar section */
 
 div.options {
-  border: 1px solid salmon;
+  border: 2px solid salmon;
   color: var(--textColorMain);
   padding: 10px;
 }
+
 a {
   text-decoration: none;
   color: inherit;
   display: flex;
-  gap: 10px;
+  flex-direction: column;
+  gap: 3px;
   align-items: center;
 }
+
 li {
   list-style: none;
-  border: 1px solid;
-  padding: 10px;
-  color: inherit;
-  text-align: left;
+  margin-bottom: 10px;
+}
+
+span.menuTxt{
+  font-size: 12px;
+  font-weight: 400;
 }
 
 div.side-bar {
   border: 2px solid yellow;
-  width: var(--sideBarWidth);
+  width: var(--initialSideBarWidth);
   position: absolute;
   top: var(--navBarHeight);
   height: calc(100vh - var(--navBarHeight));
   z-index: 1;
 }
 
-/* expand sidebar logic */
-.container:has(nav input:checked) .side-bar {
-  background-color: red;
+span.full {
+  display: none;
 }
 
+li:hover{
+  border: 1px solid;
+  background-color: #434343;
+  border-radius: 10px;
+  scale: 1.1;
+  padding: 5px 0;
+  transition: 0.1s scale ease;
+}
+
+/* expand sidebar logic */
+
+.container:has(nav input:checked) {
+
+  .side-bar {
+    width: var(--sideBarWidth);
+  }
+
+  a{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  li{
+    border: 1px solid;
+    padding: 5px;
+  }
+
+  li:hover{
+    background-color: #434343;
+    scale: 1;
+    border-radius: 0;
+  }
+
+  span.short {
+    display: none;
+  }
+
+  span.full {
+    display: inline;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .main-content {
+    width: calc(100vw - var(--sideBarWidth));
+    left: var(--sideBarWidth);
+  }
+  
+}
+
+
 /* main content section */
+
 div.main-content {
   position: absolute;
   top: var(--navBarHeight);
-  left: var(--sideBarWidth);
+  left: var(--initialSideBarWidth);
   height: calc(100vh - var(--navBarHeight));
-  width: calc(100vw - var(--sideBarWidth));
+  width: calc(100vw - var(--initialSideBarWidth));
   border: 2px solid blue;
 }

@@ -5,8 +5,10 @@
 }
 
 :root {
-  --iconSize:18px;
-  --navEleHt:30px;
+  --iconSize: 18px;
+  --navEleHt: 30px;
+  --navBarHeight: 10vh;
+  --sideBarWidth: 15vw;
   --bg: #2f2f2f;
   --secBg: #434343;
   --textColorMain: #ffffff;
@@ -25,12 +27,7 @@ div.container {
   min-height: 100vh;
   color: var(--textColorMain);
   font-family: var(--mainFont);
-}
-
-div.right{
-  display: flex;
-  flex-direction: column;
-  width: 100%;
+  position: relative;
 }
 
 /* nav section */
@@ -41,7 +38,10 @@ nav {
   align-items: center;
   justify-content: space-between;
   border: 2px solid;
-  height: fit-content;
+  height: var(--navBarHeight);
+  width: 100%;
+  position: absolute;
+  left: 0;
 }
 
 /* common container class */
@@ -52,8 +52,23 @@ div.cont {
   /* border: 1px solid red; */
   height: fit-content;
   padding: 10px;
-  gap: 10px;  /* common gap for more than one ele*/
+  gap: 10px; /* common gap for more than one ele*/
 }
+
+
+/* ham menu section */
+input.isOpenMenu {
+  display: none;
+}
+
+.menu-icon {
+  aspect-ratio: 1/1;
+  width: 25px;
+  cursor: pointer;
+}
+
+
+/* yt name and logo section */
 
 div.logo-sec {
   display: flex;
@@ -70,15 +85,14 @@ svg.YtLogo {
   width: 30px;
 }
 
-
 /* nav mid */
 
-.search-bar{
+.search-bar {
   /* border: 1px solid yellow; */
   position: relative;
 }
 
-.search-inp{
+.search-inp {
   width: 300px;
   height: var(--navEleHt);
   border-radius: 15px;
@@ -90,18 +104,19 @@ svg.YtLogo {
   font-size: 16px;
 }
 
-.search-inp:focus , .btn-search{
+.search-inp:focus,
+.btn-search {
   border: none;
   outline: 2px solid white;
 }
 
-.search-ico{
+.search-ico {
   aspect-ratio: 1/1;
   width: var(--iconSize);
   fill: var(--textColorMain);
 }
 
-.btn-search{
+.btn-search {
   position: absolute;
   right: 0;
   height: var(--navEleHt);
@@ -114,13 +129,13 @@ svg.YtLogo {
   cursor: pointer;
 }
 
-.voice-ico{
+.voice-ico {
   aspect-ratio: 1/1;
   width: var(--iconSize);
   fill: var(--textColorMain);
 }
 
-button.voice-search{
+button.voice-search {
   aspect-ratio: 1/1;
   height: 30px;
   border: 1px solid;
@@ -133,8 +148,7 @@ button.voice-search{
   border: none;
 }
 
-
-button.create{
+button.create {
   display: flex;
   gap: 5px;
   align-items: center;
@@ -149,7 +163,8 @@ button.create{
   font-size: 15px;
 }
 
-button.profile , button.notif{
+button.profile,
+button.notif {
   aspect-ratio: 1/1;
   height: var(--navEleHt);
   background-color: var(--secBg);
@@ -164,39 +179,46 @@ button.profile , button.notif{
 
 /* side bar section */
 
-div.ham {
-  height: max-content;
-  border: 1px solid;
-  padding: 10px;
-}
-.menu-icon {
-  aspect-ratio: 1/1;
-  width: 30px;
-}
-
 div.options {
   border: 1px solid salmon;
   color: var(--textColorMain);
   padding: 10px;
 }
-a{
-    text-decoration: none;
-    color: inherit;
+a {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  gap: 10px;
+  align-items: center;
 }
-li{
+li {
   list-style: none;
   border: 1px solid;
   padding: 10px;
   color: inherit;
   text-align: left;
 }
+
 div.side-bar {
   border: 2px solid yellow;
-  width: max-content;
+  width: var(--sideBarWidth);
+  position: absolute;
+  top: var(--navBarHeight);
+  height: calc(100vh - var(--navBarHeight));
+  z-index: 1;
+}
+
+/* expand sidebar logic */
+.container:has(nav input:checked) .side-bar {
+  background-color: red;
 }
 
 /* main content section */
 div.main-content {
+  position: absolute;
+  top: var(--navBarHeight);
+  left: var(--sideBarWidth);
+  height: calc(100vh - var(--navBarHeight));
+  width: calc(100vw - var(--sideBarWidth));
   border: 2px solid blue;
-  height: 100%;
 }

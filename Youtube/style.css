@@ -295,3 +295,4 @@ div.main-content {
   width: calc(100vw - var(--initialSideBarWidth));
   border: 2px solid blue;
 }
+

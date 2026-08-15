@@ -289,7 +289,6 @@ span.full {
   
 }
 
-
 /* main content section */
 
 div.main-content {
@@ -300,38 +299,164 @@ div.main-content {
   width: calc(100vw - var(--initialSideBarWidth));
   border: 2px solid blue;
   overflow-y: scroll;
+  padding: 20px;
 }
 
 div.content{
-  border:1px solid;
-  width:300px;
-  height: max-content;
-  padding: 5px;
+  /* border:1px solid; */
+  width:350px;
+  padding: 10px;
+  gap: 10px;
+  display: flex;
+  flex-direction: column;
 }
+
+div.content:hover{
+  border-radius: 15px;
+  background-color: var(--navHover);
+  cursor: pointer;
+}
+
 div.upper-cont{
-  background-color: aquamarine;
+  border-radius: 18px;
+  background-color: black;
+  height: 200px;
+  z-index: 0;
+  position: relative;
 }
+
+/* This is to position overlay btns like play/pause & captions */
+div.overlay-options{
+  border-radius: 18px;
+  height: inherit;
+  width: inherit;
+  background-color: yellowgreen;
+  z-index: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+div.side-preview-options{
+  background-color: grey;
+  height: 100%;
+  width: max-content;
+  padding: 5px;
+  display: flex;
+  gap: 5px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 10;
+  display: none;
+}
+
+div.upper-side{
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+label[for="playPause"]{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+label[for="playPause"] , label[for="volume"] , label[for="subtitle"]{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  background-color: var(--bg);
+  opacity: 0.8;
+  aspect-ratio: 1/1;
+  width: 40px;
+  padding: 2px;
+  border-radius: 50%;
+}
+
+.playBtn{
+  display: none;
+}
+
+.content:has(input.playPauseBtn:checked){
+  .pauseBtn{
+    display: none;
+  }
+  .playBtn{
+    display: inline;
+  }
+}
+
+.subON , .volumeON{
+  display: none;
+} 
+
+.content:has(input.playVolume:checked){
+  .volumeOFF{
+    display: none;
+  }
+  .volumeON{
+    display: inline;
+  }
+}
+
+.content:has(input.playSubtitle:checked){
+  .subOFF{
+    display: none;
+  }
+  .subON{
+    display: inline;
+  }
+}
+
+span.duration{
+  padding:  2px 4px;
+  background-color: var(--bg);
+  border-radius: 5px;
+}
+
+span.duration:hover{
+  background-color: var(--bg);
+  opacity: 0.8;
+}
+
 div.lower-cont{
   background-color: blue;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 5px;
   padding: 5px;
   border: 2px solid yellow;
 }
 
 input[type="checkbox"]{
-  /* display: none; */
+  display: none;
 }
 
 div.mainDetails{
   display: flex;
-  /* padding: 10px; */
+  padding: 5px;
   align-items: center;
   justify-content: space-between;
-  background-color: yellowgreen;
+  background-color: black;
   width: 100%;
-  height: max-content;
+  /* height: max-content; */
+}
+
+span.vidTitle{
+  font-family: var(--mainFont);
+  font-size: 14px;
+  font-weight: 600;
+  /* background-color: #2f2f2f; */
+  width: 80%;
+  overflow-wrap: break-word;
+  cursor: text;
 }
 
 label[for="settings"]{
@@ -339,24 +464,32 @@ label[for="settings"]{
   padding: 2px;
   display: flex;
   align-items: center;
-  background-color: #575757;
-  position: relative;
+  justify-content: center;
+  /* position: relative; */
+}
+
+label[for="settings"]:hover{
+  border-radius: 50%;
+  background-color: var(--secBg);
+}
+
+.options-menu{
+  display: none;
+  background-color: var(--bg);
+  position: absolute;
+  left: calc(var(--sideBarWidth) + 180px);
+  bottom: 50px;
+  border-radius: 10px;
+  border: 1px solid;
 }
 
 .options-menu ul{
-  background-color: var(--bg);
   display: flex;
   flex-direction: column;
   width: max-content;
-  border-radius: 10px;
-  border: 1px solid;
-  display: none;
-  position: absolute;
-  left: calc(var(--sideBarWidth) + 120px);
-  bottom: 50px;
 }
+
 .options-menu li{
-  /* border: 1px solid; */
   width: 100%;
   padding: 5px;
   list-style: none;
@@ -369,10 +502,12 @@ label[for="settings"]{
   justify-content: initial;
   gap: 5px;
 }
+
 .options-menu li:first-child{
   border-radius: 10px 10px 0 0;
   padding-top: 8px;    
 }
+
 .options-menu li:last-child{
   border-radius: 0 0 10px 10px;
   padding-bottom: 8px;    
@@ -387,7 +522,22 @@ input.settings-menu{
 }
 
 .content:has(input.settings-menu:checked ){
-  .options-menu ul{
-    display: block;
+  .options-menu{
+    display: inline;
   }
+}
+
+div.subDetails{
+  padding: 5px;
+  background-color: darkgreen;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.subDetails span{
+  font-size: 12px;
+  font-family: var(--mainFont);
+  font-weight: 400;
 }
